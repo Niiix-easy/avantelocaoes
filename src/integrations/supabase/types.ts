@@ -77,6 +77,57 @@ export type Database = {
         }
         Relationships: []
       }
+      clients: {
+        Row: {
+          cep: string | null
+          cidade: string | null
+          created_at: string
+          documento: string | null
+          email: string | null
+          empresa: string | null
+          endereco: string | null
+          estado: string | null
+          id: string
+          nome: string
+          observacoes: string | null
+          status: string
+          telefone: string | null
+          user_id: string | null
+        }
+        Insert: {
+          cep?: string | null
+          cidade?: string | null
+          created_at?: string
+          documento?: string | null
+          email?: string | null
+          empresa?: string | null
+          endereco?: string | null
+          estado?: string | null
+          id?: string
+          nome: string
+          observacoes?: string | null
+          status?: string
+          telefone?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          cep?: string | null
+          cidade?: string | null
+          created_at?: string
+          documento?: string | null
+          email?: string | null
+          empresa?: string | null
+          endereco?: string | null
+          estado?: string | null
+          id?: string
+          nome?: string
+          observacoes?: string | null
+          status?: string
+          telefone?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       commissions: {
         Row: {
           base: number
@@ -262,6 +313,7 @@ export type Database = {
       contracts: {
         Row: {
           assinado_em: string | null
+          client_id: string | null
           cliente_id: string | null
           created_at: string
           documento_url: string | null
@@ -276,6 +328,7 @@ export type Database = {
         }
         Insert: {
           assinado_em?: string | null
+          client_id?: string | null
           cliente_id?: string | null
           created_at?: string
           documento_url?: string | null
@@ -290,6 +343,7 @@ export type Database = {
         }
         Update: {
           assinado_em?: string | null
+          client_id?: string | null
           cliente_id?: string | null
           created_at?: string
           documento_url?: string | null
@@ -303,6 +357,13 @@ export type Database = {
           valor_mensal?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "contracts_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "contracts_order_id_fkey"
             columns: ["order_id"]
@@ -577,6 +638,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          client_id: string | null
           cliente_id: string | null
           created_at: string
           fim: string | null
@@ -592,6 +654,7 @@ export type Database = {
           valor_total: number | null
         }
         Insert: {
+          client_id?: string | null
           cliente_id?: string | null
           created_at?: string
           fim?: string | null
@@ -607,6 +670,7 @@ export type Database = {
           valor_total?: number | null
         }
         Update: {
+          client_id?: string | null
           cliente_id?: string | null
           created_at?: string
           fim?: string | null
@@ -622,6 +686,13 @@ export type Database = {
           valor_total?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "orders_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "orders_partner_id_fkey"
             columns: ["partner_id"]

@@ -50,6 +50,13 @@
       "when": 1795534265480,
       "tag": "0006_contract_history",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795534339647,
+      "tag": "0007_clients_registry",
+      "breakpoints": true
     }
   ]
 }
