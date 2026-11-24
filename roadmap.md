@@ -1,11 +1,12 @@
 # Roadmap — Avante Locações
 - [x] Etapa 1 — Fundação (identidade visual, banco, login, papéis)
-- [x] Etapa 2 — Site público (15 páginas, busca, formulários)
-- [~] Etapa 3 — Marketplace (catálogo e produto prontos; anúncios de parceiros pendentes)
-- [ ] Etapa 4 — Portal do cliente completo e dashboard do parceiro
-- [ ] Etapa 5 — Estoque e ativos
-- [ ] Etapa 6 — Propostas e contratação direta
-- [ ] Etapa 7 — Contratos e financeiro (depende de provedor de pagamento)
-- [ ] Etapa 8 — Logística, manutenção e vistoria
-- [ ] Etapa 9 — Painel administrativo completo (cupons, comissões, relatórios)
-- [ ] Etapa 10 — Integrações (WhatsApp, mapas, e-mails) — aguardam dados/credenciais
+- [x] Etapa 2 — Site público (15 páginas, rodapé, redes sociais configuráveis)
+- [x] Etapa 3 — Marketplace (busca por CEP/cidade, filtros, anúncios Avante e de parceiros, disponibilidade, mapa)
+- [x] Etapa 4 — Portal do cliente, portal do fornecedor, aprovação de parceiros e permissões
+- [x] Etapa 5 — Estoque: unidades, status, reservas, movimentações e histórico automático
+- [x] Etapa 6 — Propostas, negociação, aceite, pedidos e contratação direta
+- [x] Etapa 7 — Contratos, cobranças, comissões e repasses (cobrança online aguarda provedor de pagamento)
+- [x] Etapa 8 — Transportadoras, entregas/retiradas, manutenções e vistorias
+- [x] Etapa 9 — Painel admin: relatórios, CRM, cupons, notificações, configurações
+- [x] Etapa 10 — WhatsApp, redes, mapas, sitemap, analytics, testes
+- [ ] Pendente: endereços oficiais das redes/WhatsApp (admin > Configurações) e provedor de pagamento online

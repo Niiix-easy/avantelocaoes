@@ -46,7 +46,9 @@ function Painel() {
           <Button variant="outline" onClick={logout}><LogOut />Sair</Button>
         </div>
       </div>
-      {isAdmin ? <AdminPanel /> : <ClientPanel userId={user!.id} />}
+      {isAdmin && <AdminPanel />}
+      {isAdmin && <h2 className="mb-4 mt-12 text-2xl font-semibold text-primary">Minhas contratações</h2>}
+      <ClientPanel userId={user!.id} />
     </div>
   );
 }

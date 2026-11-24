@@ -42,3 +42,6 @@ use the editor.
 - Roles live in `public.user_roles` (`admin`/`parceiro`/`cliente`); the signup trigger makes the very first user admin, everyone gets `cliente`.
 - Products are created as drafts (`publicado=false`) and appear publicly only after an admin publishes them.
 - Header/Footer render once in `__root.tsx`; pages reuse `PageHero`/`Section`/`SectionTitle` from `src/components/site/PageHero.tsx`.
+- Back-office CRUD is config-driven: add modules to `src/components/admin/modules.tsx` rendered by `ResourceManager`; why: one tested UI for all management tables.
+- Business transitions (accept proposal, direct hire, partner approval, unit status history, commissions, client notifications) live in SECURITY DEFINER SQL functions/triggers; why: clients and partners only get read RLS on operational tables.
+- Social/WhatsApp/analytics come from the single-row `site_settings` table and render only when filled; why: never invent official contacts.
