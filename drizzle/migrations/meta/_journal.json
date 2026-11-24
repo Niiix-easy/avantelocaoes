@@ -57,6 +57,13 @@
       "when": 1795534339647,
       "tag": "0007_clients_registry",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795534803501,
+      "tag": "0008_realtime_payments_orders",
+      "breakpoints": true
     }
   ]
 }

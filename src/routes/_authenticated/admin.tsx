@@ -17,6 +17,7 @@ import { PartnerAI } from "@/components/admin/PartnerAI";
 import { SecurityCheck } from "@/components/admin/SecurityCheck";
 import { FinanceOverview } from "@/components/admin/FinanceOverview";
 import { ClientsManager } from "@/components/admin/ClientsManager";
+import { OpenOrders } from "@/components/admin/OpenOrders";
 import { ClientTracking } from "@/components/admin/ClientTracking";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const EXTRA = [
   { id: "relatorios", group: "Visão geral", title: "Relatórios" },
+  { id: "em-aberto", group: "Visão geral", title: "Pedidos em aberto" },
   { id: "clientes", group: "Visão geral", title: "Clientes" },
   { id: "acompanhamento", group: "Visão geral", title: "Pedidos e contratos" },
   { id: "financeiro", group: "Financeiro", title: "Visão financeira" },
@@ -70,6 +72,7 @@ function AdminPage() {
         {m === "financeiro" && <FinanceOverview />}
         {m === "acompanhamento" && <ClientTracking />}
         {m === "clientes" && <ClientsManager />}
+        {m === "em-aberto" && <OpenOrders />}
         {mod && <ResourceManager key={mod.id} table={mod.table} title={mod.title} fields={mod.fields} defaults={mod.defaults} canDelete={mod.canDelete ?? true} />}
       </section>
     </div>
