@@ -1,0 +1,11 @@
+# Roadmap — Avante Locações
+- [x] Etapa 1 — Fundação (identidade visual, banco, login, papéis)
+- [x] Etapa 2 — Site público (15 páginas, busca, formulários)
+- [~] Etapa 3 — Marketplace (catálogo e produto prontos; anúncios de parceiros pendentes)
+- [ ] Etapa 4 — Portal do cliente completo e dashboard do parceiro
+- [ ] Etapa 5 — Estoque e ativos
+- [ ] Etapa 6 — Propostas e contratação direta
+- [ ] Etapa 7 — Contratos e financeiro (depende de provedor de pagamento)
+- [ ] Etapa 8 — Logística, manutenção e vistoria
+- [ ] Etapa 9 — Painel administrativo completo (cupons, comissões, relatórios)
+- [ ] Etapa 10 — Integrações (WhatsApp, mapas, e-mails) — aguardam dados/credenciais

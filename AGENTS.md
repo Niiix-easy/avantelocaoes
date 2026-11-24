@@ -28,3 +28,17 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Avante Locações — architecture rules
+- Public catalog reads go through `src/lib/public-data.functions.ts` server functions (publishable client) + query options in `src/lib/queries.ts`; SSR query hydration is wired in `src/router.tsx` — keep loader `ensureQueryData` + `useSuspenseQuery` pattern.
+- Public forms (quotes, contact, partner applications) insert directly via browser client; RLS allows anon INSERT only, reads/updates are admin-only via `has_role`.
+- Roles live in `public.user_roles` (`admin`/`parceiro`/`cliente`); signup trigger makes the very first user admin, everyone gets `cliente`.
+- Products are created as drafts (`publicado=false`) and only appear publicly after an admin publishes them.
+- Site chrome (Header/Footer) is rendered once in `__root.tsx`; page sections reuse `PageHero`/`Section`/`SectionTitle` from `src/components/site/PageHero.tsx`.
+
+## Avante Locações — architecture rules
+- Public catalog reads go through `src/lib/public-data.functions.ts` server functions (publishable client) + query options in `src/lib/queries.ts`; SSR query hydration is wired in `src/router.tsx` — keep the loader `ensureQueryData` + `useSuspenseQuery` pattern.
+- Public forms (quotes, contact, partner applications) insert via the browser client; RLS allows anon INSERT only, reads/updates are admin-only via `has_role`.
+- Roles live in `public.user_roles` (`admin`/`parceiro`/`cliente`); the signup trigger makes the very first user admin, everyone gets `cliente`.
+- Products are created as drafts (`publicado=false`) and appear publicly only after an admin publishes them.
+- Header/Footer render once in `__root.tsx`; pages reuse `PageHero`/`Section`/`SectionTitle` from `src/components/site/PageHero.tsx`.
