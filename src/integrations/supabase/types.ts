@@ -1165,6 +1165,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_security_audit: {
+        Args: never
+        Returns: {
+          detalhe: string
+          nivel: string
+          problema: string
+          tabela: string
+        }[]
+      }
       approve_partner: { Args: { _application_id: string }; Returns: string }
       direct_hire: {
         Args: {

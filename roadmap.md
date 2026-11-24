@@ -9,4 +9,5 @@
 - [x] Etapa 8 — Transportadoras, entregas/retiradas, manutenções e vistorias
 - [x] Etapa 9 — Painel admin: relatórios, CRM, cupons, notificações, configurações
 - [x] Etapa 10 — WhatsApp, redes, mapas, sitemap, analytics, testes
+- [x] Análise de cadastros de parceiros com IA, testes dos formulários públicos e verificação de segurança no painel
 - [ ] Pendente: endereços oficiais das redes/WhatsApp (admin > Configurações) e provedor de pagamento online

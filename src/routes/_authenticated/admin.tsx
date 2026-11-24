@@ -13,6 +13,8 @@ import { SOCIALS } from "@/components/site/Social";
 import { useAuth } from "@/hooks/use-auth";
 import { UFS } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { PartnerAI } from "@/components/admin/PartnerAI";
+import { SecurityCheck } from "@/components/admin/SecurityCheck";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   validateSearch: z.object({ m: z.string().max(40).optional().catch(undefined) }),
@@ -23,7 +25,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
 const EXTRA = [
   { id: "relatorios", group: "Visão geral", title: "Relatórios" },
   { id: "candidaturas", group: "Parceiros", title: "Candidaturas" },
+  { id: "analise-ia", group: "Parceiros", title: "Análise com IA" },
   { id: "configuracoes", group: "Sistema", title: "Configurações" },
+  { id: "seguranca", group: "Sistema", title: "Segurança" },
 ];
 
 function AdminPage() {
@@ -55,6 +59,8 @@ function AdminPage() {
         {m === "relatorios" && <Reports />}
         {m === "candidaturas" && <Applications />}
         {m === "configuracoes" && <SettingsForm />}
+        {m === "analise-ia" && <PartnerAI />}
+        {m === "seguranca" && <SecurityCheck />}
         {mod && <ResourceManager key={mod.id} table={mod.table} title={mod.title} fields={mod.fields} defaults={mod.defaults} canDelete={mod.canDelete ?? true} />}
       </section>
     </div>

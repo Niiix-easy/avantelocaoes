@@ -1,3 +1,4 @@
+import { contactSchema, partnerSchema } from "@/lib/form-validation";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Loader2, Search } from "lucide-react";
@@ -92,11 +93,6 @@ export function QuoteForm({ productId, defaultTipo, defaultModalidade = "locacao
   );
 }
 
-const contactSchema = z.object({
-  nome: z.string().trim().min(2, "Informe seu nome").max(120),
-  email: z.string().trim().email("E-mail inválido").max(160),
-  mensagem: z.string().trim().min(5, "Escreva sua mensagem").max(2000),
-});
 export function ContactForm() {
   const [loading, setLoading] = useState(false); const [done, setDone] = useState(false);
   if (done) return <Success title="Mensagem enviada!" text="Obrigado pelo contato. Responderemos o mais breve possível." onReset={() => setDone(false)} />;
@@ -119,15 +115,6 @@ export function ContactForm() {
   );
 }
 
-const partnerSchema = z.object({
-  razao_social: z.string().trim().min(2, "Informe a razão social").max(160),
-  cnpj: z.string().trim().regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, "CNPJ inválido"),
-  responsavel: z.string().trim().min(2, "Informe o responsável").max(120),
-  email: z.string().trim().email("E-mail inválido").max(160),
-  telefone: z.string().trim().min(8, "Telefone inválido").max(30),
-  cidade: z.string().trim().min(2, "Informe a cidade").max(80),
-  estado: z.string().length(2, "Selecione a UF"),
-});
 export function PartnerForm() {
   const [loading, setLoading] = useState(false); const [done, setDone] = useState(false);
   if (done) return <Success title="Cadastro recebido!" text="Seu cadastro está em análise. Entraremos em contato para a etapa de homologação." onReset={() => setDone(false)} />;

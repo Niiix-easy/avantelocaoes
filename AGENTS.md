@@ -45,3 +45,6 @@ use the editor.
 - Back-office CRUD is config-driven: add modules to `src/components/admin/modules.tsx` rendered by `ResourceManager`; why: one tested UI for all management tables.
 - Business transitions (accept proposal, direct hire, partner approval, unit status history, commissions, client notifications) live in SECURITY DEFINER SQL functions/triggers; why: clients and partners only get read RLS on operational tables.
 - Social/WhatsApp/analytics come from the single-row `site_settings` table and render only when filled; why: never invent official contacts.
+- Public form validation lives in `src/lib/form-validation.ts` and must mirror the INSERT RLS predicates on contact_messages/partner_applications; why: client errors match DB rejections and tests cover both.
+- AI features call `@lovable.dev/ai-gateway` only inside admin-checked `requireSupabaseAuth` server functions (e.g. `partner-ai.functions.ts`); why: prompts and key stay server-side.
+- In-app security check is the admin-only SQL function `admin_security_audit()`; why: catalog inspection needs SECURITY DEFINER with an explicit `has_role` check.
