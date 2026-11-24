@@ -64,6 +64,20 @@
       "when": 1795534803501,
       "tag": "0008_realtime_payments_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795535104637,
+      "tag": "0009_client_portal_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795535125351,
+      "tag": "0010_client_reads_own_record",
+      "breakpoints": true
     }
   ]
 }

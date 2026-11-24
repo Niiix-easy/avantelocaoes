@@ -18,6 +18,25 @@ function useMine(table: string, userId: string, col = "cliente_id") {
   } });
 }
 
+function useLinked(userId: string) {
+  return useQuery({ queryKey: ["mine", "linked", userId], queryFn: async () => {
+    const ids = (((await db.from("clients").select("id").eq("user_id", userId)).data ?? []) as R[]).map((c) => c["id"] as string);
+    const inList = (col: string, v: string[]) => (v.length ? `,${col}.in.(${v.join(",")})` : "");
+    const sort = (rows: R[] | null) => (rows ?? []).sort((a, b) => String(b["created_at"]).localeCompare(String(a["created_at"])));
+    const orders = sort(((await db.from("orders").select("*").or(`cliente_id.eq.${userId}${inList("client_id", ids)}`)).data ?? []) as R[]);
+    const oids = orders.map((o) => o["id"] as string);
+    const [c, p, dl] = await Promise.all([
+      db.from("contracts").select("*").or(`cliente_id.eq.${userId}${inList("client_id", ids)}${inList("order_id", oids)}`),
+      db.from("payments").select("*").or(`cliente_id.eq.${userId}${inList("order_id", oids)}`),
+      db.from("deliveries").select("*").or(`cliente_id.eq.${userId}${inList("order_id", oids)}`),
+    ]);
+    const contracts = sort((c.data ?? []) as R[]);
+    const cids = contracts.map((x) => x["id"] as string);
+    const ev = cids.length ? (((await db.from("contract_events").select("*").in("contract_id", cids).order("created_at", { ascending: false })).data ?? []) as R[]) : [];
+    return { orders, contracts, payments: sort((p.data ?? []) as R[]), deliveries: sort((dl.data ?? []) as R[]), events: ev };
+  } });
+}
+
 const Card = ({ title, sub, status, children }: { title: string; sub?: string | undefined; status?: string | undefined; children?: React.ReactNode }) => (
   <div className="rounded-lg border bg-card p-4 shadow-card">
     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -34,10 +53,8 @@ export function ClientPortal({ userId }: { userId: string }) {
   const qc = useQueryClient();
   const quotes = useMine("quote_requests", userId, "user_id");
   const proposals = useMine("proposals", userId);
-  const orders = useMine("orders", userId);
-  const contracts = useMine("contracts", userId);
-  const payments = useMine("payments", userId);
-  const deliveries = useMine("deliveries", userId);
+  const linked = useLinked(userId).data;
+  const orders = { data: linked?.orders }, contracts = { data: linked?.contracts }, payments = { data: linked?.payments }, deliveries = { data: linked?.deliveries };
   const notes = useMine("notifications", userId, "user_id");
   const unread = (notes.data ?? []).filter((n) => !n["lido"]).length;
   const open = (proposals.data ?? []).filter((p) => ["enviada", "negociacao"].includes(p["status"])).length;
@@ -97,6 +114,9 @@ export function ClientPortal({ userId }: { userId: string }) {
 
       <TabsContent value="contratos"><List rows={contracts.data} empty="Nenhum contrato ainda." render={(c) => (
         <Card key={c["id"]} title={`Contrato ${c["numero"]}`} sub={`${d(c["inicio"])} a ${d(c["fim"])}${c["valor_mensal"] ? ` · ${brl(c["valor_mensal"])}/mês` : ""}`} status={c["status"]}>
+          {(() => { const ev = (linked?.events ?? []).filter((e) => e["contract_id"] === c["id"]); return ev.length ? (
+            <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-primary">Histórico do contrato ({ev.length})</summary>
+              <ol className="mt-2 space-y-1.5 border-l-2 border-accent pl-3">{ev.map((e) => <li key={e["id"]}><span className="text-muted-foreground">{new Date(e["created_at"]).toLocaleString("pt-BR")}</span> — {e["descricao"]}</li>)}</ol></details>) : null; })()}
           {c["documento_url"] && <Button asChild size="sm" variant="outline" className="mt-3"><a href={c["documento_url"]} target="_blank" rel="noopener noreferrer"><FileText />Ver documento</a></Button>}
         </Card>
       )} /></TabsContent>

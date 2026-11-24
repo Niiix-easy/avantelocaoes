@@ -1297,6 +1297,8 @@ export type Database = {
         }
         Returns: boolean
       }
+      owns_client: { Args: { _client_id: string }; Returns: boolean }
+      owns_order: { Args: { _order_id: string }; Returns: boolean }
       owns_partner: { Args: { _partner_id: string }; Returns: boolean }
       product_availability: { Args: { _product_id: string }; Returns: number }
       respond_proposal: {
