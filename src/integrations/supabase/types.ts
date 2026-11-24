@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      carriers: {
+        Row: {
+          ativo: boolean
+          cnpj: string | null
+          created_at: string
+          email: string | null
+          id: string
+          nome: string
+          regioes: string | null
+          telefone: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          cnpj?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          nome: string
+          regioes?: string | null
+          telefone?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          cnpj?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          nome?: string
+          regioes?: string | null
+          telefone?: string | null
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           ativo: boolean
@@ -43,6 +76,60 @@ export type Database = {
           slug?: string
         }
         Relationships: []
+      }
+      commissions: {
+        Row: {
+          base: number
+          created_at: string
+          id: string
+          order_id: string | null
+          partner_id: string
+          percentual: number
+          repassado_em: string | null
+          status: string
+          valor_comissao: number
+          valor_repasse: number
+        }
+        Insert: {
+          base?: number
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          partner_id: string
+          percentual?: number
+          repassado_em?: string | null
+          status?: string
+          valor_comissao?: number
+          valor_repasse?: number
+        }
+        Update: {
+          base?: number
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          partner_id?: string
+          percentual?: number
+          repassado_em?: string | null
+          status?: string
+          valor_comissao?: number
+          valor_repasse?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commissions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commissions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contact_messages: {
         Row: {
@@ -76,6 +163,459 @@ export type Database = {
           telefone?: string | null
         }
         Relationships: []
+      }
+      container_units: {
+        Row: {
+          codigo: string
+          condicao: string | null
+          created_at: string
+          id: string
+          local_cidade: string | null
+          local_estado: string | null
+          numero_serie: string | null
+          observacoes: string | null
+          partner_id: string | null
+          product_id: string | null
+          status: string
+          tamanho: string | null
+        }
+        Insert: {
+          codigo: string
+          condicao?: string | null
+          created_at?: string
+          id?: string
+          local_cidade?: string | null
+          local_estado?: string | null
+          numero_serie?: string | null
+          observacoes?: string | null
+          partner_id?: string | null
+          product_id?: string | null
+          status?: string
+          tamanho?: string | null
+        }
+        Update: {
+          codigo?: string
+          condicao?: string | null
+          created_at?: string
+          id?: string
+          local_cidade?: string | null
+          local_estado?: string | null
+          numero_serie?: string | null
+          observacoes?: string | null
+          partner_id?: string | null
+          product_id?: string | null
+          status?: string
+          tamanho?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "container_units_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "container_units_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contracts: {
+        Row: {
+          assinado_em: string | null
+          cliente_id: string | null
+          created_at: string
+          documento_url: string | null
+          fim: string | null
+          id: string
+          inicio: string | null
+          numero: string
+          order_id: string | null
+          status: string
+          tipo: string
+          valor_mensal: number | null
+        }
+        Insert: {
+          assinado_em?: string | null
+          cliente_id?: string | null
+          created_at?: string
+          documento_url?: string | null
+          fim?: string | null
+          id?: string
+          inicio?: string | null
+          numero: string
+          order_id?: string | null
+          status?: string
+          tipo?: string
+          valor_mensal?: number | null
+        }
+        Update: {
+          assinado_em?: string | null
+          cliente_id?: string | null
+          created_at?: string
+          documento_url?: string | null
+          fim?: string | null
+          id?: string
+          inicio?: string | null
+          numero?: string
+          order_id?: string | null
+          status?: string
+          tipo?: string
+          valor_mensal?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contracts_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          ativo: boolean
+          codigo: string
+          created_at: string
+          desconto_percent: number
+          id: string
+          valido_ate: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          codigo: string
+          created_at?: string
+          desconto_percent?: number
+          id?: string
+          valido_ate?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          codigo?: string
+          created_at?: string
+          desconto_percent?: number
+          id?: string
+          valido_ate?: string | null
+        }
+        Relationships: []
+      }
+      crm_notes: {
+        Row: {
+          author_id: string | null
+          canal: string
+          contato: string | null
+          created_at: string
+          id: string
+          nota: string
+          proximo_contato: string | null
+          quote_id: string | null
+        }
+        Insert: {
+          author_id?: string | null
+          canal?: string
+          contato?: string | null
+          created_at?: string
+          id?: string
+          nota: string
+          proximo_contato?: string | null
+          quote_id?: string | null
+        }
+        Update: {
+          author_id?: string | null
+          canal?: string
+          contato?: string | null
+          created_at?: string
+          id?: string
+          nota?: string
+          proximo_contato?: string | null
+          quote_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_notes_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quote_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      deliveries: {
+        Row: {
+          agendado_para: string | null
+          carrier_id: string | null
+          cep: string | null
+          cidade: string | null
+          cliente_id: string | null
+          created_at: string
+          custo: number | null
+          endereco: string | null
+          estado: string | null
+          id: string
+          order_id: string | null
+          status: string
+          tipo: string
+          unit_id: string | null
+        }
+        Insert: {
+          agendado_para?: string | null
+          carrier_id?: string | null
+          cep?: string | null
+          cidade?: string | null
+          cliente_id?: string | null
+          created_at?: string
+          custo?: number | null
+          endereco?: string | null
+          estado?: string | null
+          id?: string
+          order_id?: string | null
+          status?: string
+          tipo?: string
+          unit_id?: string | null
+        }
+        Update: {
+          agendado_para?: string | null
+          carrier_id?: string | null
+          cep?: string | null
+          cidade?: string | null
+          cliente_id?: string | null
+          created_at?: string
+          custo?: number | null
+          endereco?: string | null
+          estado?: string | null
+          id?: string
+          order_id?: string | null
+          status?: string
+          tipo?: string
+          unit_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deliveries_carrier_id_fkey"
+            columns: ["carrier_id"]
+            isOneToOne: false
+            referencedRelation: "carriers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "deliveries_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "deliveries_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "container_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inspections: {
+        Row: {
+          created_at: string
+          data: string
+          delivery_id: string | null
+          id: string
+          observacoes: string | null
+          resultado: string
+          tipo: string
+          unit_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: string
+          delivery_id?: string | null
+          id?: string
+          observacoes?: string | null
+          resultado?: string
+          tipo?: string
+          unit_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: string
+          delivery_id?: string | null
+          id?: string
+          observacoes?: string | null
+          resultado?: string
+          tipo?: string
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inspections_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "deliveries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inspections_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "container_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      maintenances: {
+        Row: {
+          created_at: string
+          custo: number | null
+          descricao: string | null
+          fim: string | null
+          id: string
+          inicio: string | null
+          status: string
+          tipo: string
+          unit_id: string
+        }
+        Insert: {
+          created_at?: string
+          custo?: number | null
+          descricao?: string | null
+          fim?: string | null
+          id?: string
+          inicio?: string | null
+          status?: string
+          tipo?: string
+          unit_id: string
+        }
+        Update: {
+          created_at?: string
+          custo?: number | null
+          descricao?: string | null
+          fim?: string | null
+          id?: string
+          inicio?: string | null
+          status?: string
+          tipo?: string
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenances_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "container_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          lido: boolean
+          link: string | null
+          mensagem: string | null
+          titulo: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          lido?: boolean
+          link?: string | null
+          mensagem?: string | null
+          titulo: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lido?: boolean
+          link?: string | null
+          mensagem?: string | null
+          titulo?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          cliente_id: string | null
+          created_at: string
+          fim: string | null
+          id: string
+          inicio: string | null
+          modalidade: string
+          origem: string
+          partner_id: string | null
+          product_id: string | null
+          proposal_id: string | null
+          status: string
+          unit_id: string | null
+          valor_total: number | null
+        }
+        Insert: {
+          cliente_id?: string | null
+          created_at?: string
+          fim?: string | null
+          id?: string
+          inicio?: string | null
+          modalidade?: string
+          origem?: string
+          partner_id?: string | null
+          product_id?: string | null
+          proposal_id?: string | null
+          status?: string
+          unit_id?: string | null
+          valor_total?: number | null
+        }
+        Update: {
+          cliente_id?: string | null
+          created_at?: string
+          fim?: string | null
+          id?: string
+          inicio?: string | null
+          modalidade?: string
+          origem?: string
+          partner_id?: string | null
+          product_id?: string | null
+          proposal_id?: string | null
+          status?: string
+          unit_id?: string | null
+          valor_total?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "container_units"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       partner_applications: {
         Row: {
@@ -125,6 +665,108 @@ export type Database = {
         }
         Relationships: []
       }
+      partners: {
+        Row: {
+          application_id: string | null
+          ativo: boolean
+          cidade: string | null
+          cnpj: string | null
+          comissao_percent: number
+          created_at: string
+          email: string | null
+          estado: string | null
+          id: string
+          razao_social: string
+          telefone: string | null
+          user_id: string | null
+        }
+        Insert: {
+          application_id?: string | null
+          ativo?: boolean
+          cidade?: string | null
+          cnpj?: string | null
+          comissao_percent?: number
+          created_at?: string
+          email?: string | null
+          estado?: string | null
+          id?: string
+          razao_social: string
+          telefone?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          application_id?: string | null
+          ativo?: boolean
+          cidade?: string | null
+          cnpj?: string | null
+          comissao_percent?: number
+          created_at?: string
+          email?: string | null
+          estado?: string | null
+          id?: string
+          razao_social?: string
+          telefone?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          cliente_id: string | null
+          contract_id: string | null
+          created_at: string
+          descricao: string
+          id: string
+          metodo: string | null
+          order_id: string | null
+          pago_em: string | null
+          status: string
+          valor: number
+          vencimento: string
+        }
+        Insert: {
+          cliente_id?: string | null
+          contract_id?: string | null
+          created_at?: string
+          descricao: string
+          id?: string
+          metodo?: string | null
+          order_id?: string | null
+          pago_em?: string | null
+          status?: string
+          valor: number
+          vencimento: string
+        }
+        Update: {
+          cliente_id?: string | null
+          contract_id?: string | null
+          created_at?: string
+          descricao?: string
+          id?: string
+          metodo?: string | null
+          order_id?: string | null
+          pago_em?: string | null
+          status?: string
+          valor?: number
+          vencimento?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           category_id: string | null
@@ -138,6 +780,7 @@ export type Database = {
           id: string
           imagem_url: string | null
           modalidade: string
+          partner_id: string | null
           preco_locacao_mensal: number | null
           preco_venda: number | null
           publicado: boolean
@@ -158,6 +801,7 @@ export type Database = {
           id?: string
           imagem_url?: string | null
           modalidade?: string
+          partner_id?: string | null
           preco_locacao_mensal?: number | null
           preco_venda?: number | null
           publicado?: boolean
@@ -178,6 +822,7 @@ export type Database = {
           id?: string
           imagem_url?: string | null
           modalidade?: string
+          partner_id?: string | null
           preco_locacao_mensal?: number | null
           preco_venda?: number | null
           publicado?: boolean
@@ -192,6 +837,13 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
             referencedColumns: ["id"]
           },
         ]
@@ -231,6 +883,65 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      proposals: {
+        Row: {
+          cliente_id: string | null
+          condicoes: string | null
+          created_at: string
+          frete: number | null
+          id: string
+          modalidade: string
+          prazo_meses: number | null
+          quote_id: string | null
+          resposta_cliente: string | null
+          status: string
+          titulo: string
+          validade: string | null
+          valor_mensal: number | null
+          valor_total: number | null
+        }
+        Insert: {
+          cliente_id?: string | null
+          condicoes?: string | null
+          created_at?: string
+          frete?: number | null
+          id?: string
+          modalidade?: string
+          prazo_meses?: number | null
+          quote_id?: string | null
+          resposta_cliente?: string | null
+          status?: string
+          titulo: string
+          validade?: string | null
+          valor_mensal?: number | null
+          valor_total?: number | null
+        }
+        Update: {
+          cliente_id?: string | null
+          condicoes?: string | null
+          created_at?: string
+          frete?: number | null
+          id?: string
+          modalidade?: string
+          prazo_meses?: number | null
+          quote_id?: string | null
+          resposta_cliente?: string | null
+          status?: string
+          titulo?: string
+          validade?: string | null
+          valor_mensal?: number | null
+          valor_total?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposals_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quote_requests"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       quote_requests: {
         Row: {
@@ -300,6 +1011,137 @@ export type Database = {
           },
         ]
       }
+      reservations: {
+        Row: {
+          cliente_id: string | null
+          created_at: string
+          fim: string | null
+          id: string
+          inicio: string
+          order_id: string | null
+          status: string
+          unit_id: string
+        }
+        Insert: {
+          cliente_id?: string | null
+          created_at?: string
+          fim?: string | null
+          id?: string
+          inicio: string
+          order_id?: string | null
+          status?: string
+          unit_id: string
+        }
+        Update: {
+          cliente_id?: string | null
+          created_at?: string
+          fim?: string | null
+          id?: string
+          inicio?: string
+          order_id?: string | null
+          status?: string
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reservations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reservations_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "container_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_settings: {
+        Row: {
+          email: string | null
+          facebook: string | null
+          ga_id: string | null
+          id: number
+          instagram: string | null
+          linkedin: string | null
+          telefone: string | null
+          tiktok: string | null
+          updated_at: string
+          whatsapp: string | null
+          youtube: string | null
+        }
+        Insert: {
+          email?: string | null
+          facebook?: string | null
+          ga_id?: string | null
+          id?: number
+          instagram?: string | null
+          linkedin?: string | null
+          telefone?: string | null
+          tiktok?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          youtube?: string | null
+        }
+        Update: {
+          email?: string | null
+          facebook?: string | null
+          ga_id?: string | null
+          id?: number
+          instagram?: string | null
+          linkedin?: string | null
+          telefone?: string | null
+          tiktok?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          youtube?: string | null
+        }
+        Relationships: []
+      }
+      unit_movements: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          de_status: string | null
+          descricao: string | null
+          id: string
+          para_status: string | null
+          tipo: string
+          unit_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          de_status?: string | null
+          descricao?: string | null
+          id?: string
+          para_status?: string | null
+          tipo?: string
+          unit_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          de_status?: string | null
+          descricao?: string | null
+          id?: string
+          para_status?: string | null
+          tipo?: string
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "unit_movements_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "container_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -323,12 +1165,28 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_partner: { Args: { _application_id: string }; Returns: string }
+      direct_hire: {
+        Args: {
+          _cep: string
+          _cidade: string
+          _estado: string
+          _product_id: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      owns_partner: { Args: { _partner_id: string }; Returns: boolean }
+      product_availability: { Args: { _product_id: string }; Returns: number }
+      respond_proposal: {
+        Args: { _acao: string; _id: string; _mensagem: string }
+        Returns: undefined
       }
     }
     Enums: {

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { ContactForm } from "@/components/site/forms";
+import { ContactChannels } from "@/components/site/ContactChannels";
 import { PageHero, Section } from "@/components/site/PageHero";
 import { COMPANY, seo } from "@/lib/site";
 export const Route = createFileRoute("/contato")({
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/contato")({
               <h2 className="mt-2 text-xl font-semibold text-primary">Sede</h2>
               <p className="text-muted-foreground">{COMPANY.endereco}<br />CEP {COMPANY.cep}</p>
             </div>
+            <ContactChannels />
             <iframe title="Mapa da sede" className="h-64 w-full rounded-lg border" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(`Bella Vista, Sinop MT ${COMPANY.cep}`)}&output=embed`} />
           </div>
           <ContactForm />

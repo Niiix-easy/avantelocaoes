@@ -24,9 +24,12 @@ import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as ParceiroRouteImport } from './routes/parceiro'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as VendaRouteImport } from './routes/venda'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedFornecedorRouteImport } from './routes/_authenticated/fornecedor'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 
@@ -104,6 +107,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
@@ -118,6 +126,16 @@ const VendaRoute = VendaRouteImport.update({
   id: '/venda',
   path: '/venda',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFornecedorRoute = AuthenticatedFornecedorRouteImport.update({
+  id: '/fornecedor',
+  path: '/fornecedor',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   id: '/painel',
@@ -145,9 +163,12 @@ export interface FileRoutesByFullPath {
   '/parceiro': typeof ParceiroRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/venda': typeof VendaRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/fornecedor': typeof AuthenticatedFornecedorRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/produto/$slug': typeof ProdutoSlugRoute
 }
@@ -166,9 +187,12 @@ export interface FileRoutesByTo {
   '/parceiro': typeof ParceiroRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/venda': typeof VendaRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/fornecedor': typeof AuthenticatedFornecedorRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/produto/$slug': typeof ProdutoSlugRoute
 }
@@ -189,9 +213,12 @@ export interface FileRoutesById {
   '/parceiro': typeof ParceiroRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/venda': typeof VendaRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/fornecedor': typeof AuthenticatedFornecedorRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/produto/$slug': typeof ProdutoSlugRoute
 }
@@ -212,9 +239,12 @@ export interface FileRouteTypes {
     | '/parceiro'
     | '/privacidade'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/sobre'
     | '/termos'
     | '/venda'
+    | '/admin'
+    | '/fornecedor'
     | '/painel'
     | '/produto/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -233,9 +263,12 @@ export interface FileRouteTypes {
     | '/parceiro'
     | '/privacidade'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/sobre'
     | '/termos'
     | '/venda'
+    | '/admin'
+    | '/fornecedor'
     | '/painel'
     | '/produto/$slug'
   id:
@@ -255,9 +288,12 @@ export interface FileRouteTypes {
     | '/parceiro'
     | '/privacidade'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/sobre'
     | '/termos'
     | '/venda'
+    | '/_authenticated/admin'
+    | '/_authenticated/fornecedor'
     | '/_authenticated/painel'
     | '/produto/$slug'
   fileRoutesById: FileRoutesById
@@ -278,6 +314,7 @@ export interface RootRouteChildren {
   ParceiroRoute: typeof ParceiroRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   TermosRoute: typeof TermosRoute
   VendaRoute: typeof VendaRoute
@@ -391,6 +428,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
@@ -412,6 +456,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/fornecedor': {
+      id: '/_authenticated/fornecedor'
+      path: '/fornecedor'
+      fullPath: '/fornecedor'
+      preLoaderRoute: typeof AuthenticatedFornecedorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/painel': {
       id: '/_authenticated/painel'
       path: '/painel'
@@ -430,10 +488,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedFornecedorRoute: typeof AuthenticatedFornecedorRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedFornecedorRoute: AuthenticatedFornecedorRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
 }
 
@@ -456,6 +518,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParceiroRoute: ParceiroRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   TermosRoute: TermosRoute,
   VendaRoute: VendaRoute,

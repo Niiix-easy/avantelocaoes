@@ -63,3 +63,24 @@ export const getProduct = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     return p as Product | null;
   });
+
+export type SiteSettings = Database["public"]["Tables"]["site_settings"]["Row"];
+
+export const getSiteSettings = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await publicClient().from("site_settings").select("*").eq("id", 1).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as SiteSettings | null;
+});
+
+export const getAvailability = createServerFn({ method: "GET" })
+  .validator((d: { productId: string }) => z.object({ productId: z.string().uuid() }).parse(d))
+  .handler(async ({ data }) => {
+    const { data: n, error } = await publicClient().rpc("product_availability", { _product_id: data.productId });
+    if (error) throw new Error(error.message);
+    return n ?? 0;
+  });
+
+export const listSitemapSlugs = createServerFn({ method: "GET" }).handler(async () => {
+  const { data } = await publicClient().from("products").select("slug, updated_at").eq("publicado", true).limit(5000);
+  return data ?? [];
+});

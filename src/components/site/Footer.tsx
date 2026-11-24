@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { COMPANY } from "@/lib/site";
 import { Logo } from "./Logo";
+import { SocialLinks } from "./Social";
 
 const cols = [
   { t: "Soluções", l: [["/locacao","Containers para locação"],["/venda","Containers à venda"],["/catalogo","Catálogo completo"],["/categorias","Categorias"]] },
@@ -18,6 +19,7 @@ export function Footer() {
           <Logo inverted />
           <p className="max-w-xs text-sm text-primary-foreground/70">Locação e venda de containers para empresas, obras, agronegócio e pessoas físicas em todo o Brasil.</p>
           <p className="flex gap-2 text-sm text-primary-foreground/70"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{COMPANY.endereco}, CEP {COMPANY.cep}</p>
+          <SocialLinks className="text-primary-foreground/80" />
         </div>
         {cols.map((c) => (
           <div key={c.t}>

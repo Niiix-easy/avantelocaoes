@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { QuoteForm } from "@/components/site/forms";
 import { Section } from "@/components/site/PageHero";
 import { productQuery } from "@/lib/queries";
+import { ProductExtras } from "@/components/site/ProductExtras";
 import { brl, MODALIDADE_LABEL } from "@/lib/site";
 
 export const Route = createFileRoute("/produto/$slug")({
@@ -53,7 +54,7 @@ function ProductPage() {
         </div>
         <div className="space-y-6">
           <div>
-            <Badge className="bg-accent text-accent-foreground">{MODALIDADE_LABEL[p.modalidade]}</Badge>
+            <Badge className="bg-accent text-accent-foreground">{MODALIDADE_LABEL[p.modalidade]}</Badge> <Badge variant="secondary">{p.partner_id ? "Anúncio de parceiro" : "Anúncio Avante"}</Badge>
             <h1 className="mt-3 text-4xl font-bold uppercase text-primary">{p.titulo}</h1>
             {(p.cidade || p.estado) && <p className="mt-2 flex items-center gap-1 text-muted-foreground"><MapPin className="h-4 w-4" />{[p.cidade, p.estado].filter(Boolean).join(" – ")}</p>}
           </div>
@@ -66,6 +67,7 @@ function ProductPage() {
           <dl className="divide-y rounded-lg border">
             {specs.map(([k, v]) => <div key={k} className="flex justify-between px-4 py-2.5 text-sm"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium">{v}</dd></div>)}
           </dl>
+          <ProductExtras p={p} />
           <Button variant="outline" onClick={share}><Share2 />Compartilhar</Button>
         </div>
       </div>

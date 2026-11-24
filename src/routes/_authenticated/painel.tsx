@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { ClientPortal } from "@/components/portal/ClientPortal";
 import { categoriesQuery } from "@/lib/queries";
 import { brl, MODALIDADE_LABEL, UFS } from "@/lib/site";
 
@@ -27,7 +28,7 @@ const label = (s: string) => s.replace(/_/g, " ");
 const date = (s: string) => new Date(s).toLocaleDateString("pt-BR");
 
 function Painel() {
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin, roles, loading } = useAuth();
   const navigate = useNavigate();
   const logout = async () => { await supabase.auth.signOut(); navigate({ to: "/" }); };
   if (loading) return <div className="container-page py-20 text-muted-foreground">Carregando…</div>;
@@ -39,7 +40,11 @@ function Painel() {
           <h1 className="text-4xl font-bold uppercase text-primary">Olá{user?.user_metadata?.["nome"] ? `, ${user.user_metadata["nome"]}` : ""}</h1>
           <p className="text-sm text-muted-foreground">{user?.email}</p>
         </div>
-        <Button variant="outline" onClick={logout}><LogOut />Sair</Button>
+        <div className="flex flex-wrap gap-2">
+          {isAdmin && <Button asChild variant="cta"><Link to="/admin" search={{ m: undefined }}>Sistema de gestão</Link></Button>}
+          {roles.includes("parceiro") && <Button asChild variant="secondary"><Link to="/fornecedor">Portal do fornecedor</Link></Button>}
+          <Button variant="outline" onClick={logout}><LogOut />Sair</Button>
+        </div>
       </div>
       {isAdmin ? <AdminPanel /> : <ClientPanel userId={user!.id} />}
     </div>
@@ -47,23 +52,7 @@ function Painel() {
 }
 
 function ClientPanel({ userId }: { userId: string }) {
-  const { data = [], isLoading } = useQuery({ queryKey: ["my-quotes", userId], queryFn: async () => {
-    const { data, error } = await supabase.from("quote_requests").select("*").eq("user_id", userId).order("created_at", { ascending: false });
-    if (error) throw error; return data;
-  } });
-  return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between"><h2 className="text-2xl font-semibold text-primary">Minhas solicitações</h2><Button asChild variant="cta"><Link to="/orcamento"><Plus />Novo orçamento</Link></Button></div>
-      {isLoading ? <p className="text-muted-foreground">Carregando…</p> : data.length === 0 ? <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">Você ainda não enviou solicitações estando conectado.</p> : (
-        <div className="grid gap-3">{data.map((q) => (
-          <div key={q.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card p-4 shadow-card">
-            <div><p className="font-semibold text-primary">{q.tipo_container ?? "Container"} · {MODALIDADE_LABEL[q.modalidade]} · {q.quantidade} un.</p><p className="text-sm text-muted-foreground">{[q.cidade, q.estado].filter(Boolean).join(" – ")} · {date(q.created_at)}</p></div>
-            <Badge variant="secondary" className="capitalize">{label(q.status)}</Badge>
-          </div>
-        ))}</div>
-      )}
-    </div>
-  );
+  return <ClientPortal userId={userId} />;
 }
 
 function useTable<T>(key: string, fn: () => PromiseLike<{ data: T[] | null; error: unknown }>) {

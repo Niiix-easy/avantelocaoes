@@ -13,6 +13,7 @@ export function ProductCard({ p }: { p: Product }) {
       <div className="relative aspect-[4/3] bg-secondary">
         {p.imagem_url ? <img src={p.imagem_url} alt={p.titulo} loading="lazy" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-muted-foreground"><Box className="h-12 w-12" /></div>}
         <Badge className="absolute left-3 top-3 bg-accent text-accent-foreground">{MODALIDADE_LABEL[p.modalidade]}</Badge>
+        <Badge variant="secondary" className="absolute right-3 top-3">{p.partner_id ? "Parceiro" : "Avante"}</Badge>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         {p.categories?.nome && <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{p.categories.nome}</span>}

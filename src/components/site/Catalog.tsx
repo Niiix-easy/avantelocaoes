@@ -4,6 +4,7 @@ import { categoriesQuery, productsQuery } from "@/lib/queries";
 import type { ProductFilters } from "@/lib/public-data.functions";
 import { EmptyState, ProductCard } from "./ProductCard";
 import { cn } from "@/lib/utils";
+import { CepSearch } from "./CepSearch";
 
 export function Catalog({ filters, basePath }: { filters: ProductFilters; basePath: "/catalogo" | "/locacao" | "/venda" }) {
   const { data: cats } = useSuspenseQuery(categoriesQuery());
@@ -17,6 +18,7 @@ export function Catalog({ filters, basePath }: { filters: ProductFilters; basePa
           <Link key={c.id} to={basePath} search={{ ...filters, categoria: c.slug }} className={chip(filters.categoria === c.slug)}>{c.nome.replace("Container ", "")}</Link>
         ))}
       </div>
+      <CepSearch basePath={basePath} filters={filters} />
       <p className="text-sm text-muted-foreground">{items.length} {items.length === 1 ? "container encontrado" : "containers encontrados"}</p>
       {items.length ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>

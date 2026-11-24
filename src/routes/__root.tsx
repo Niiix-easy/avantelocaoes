@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics, WhatsAppFloat } from "@/components/site/Social";
 
 function NotFoundComponent() {
   return (
@@ -145,6 +146,8 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <WhatsAppFloat />
+        <Analytics />
       </div>
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
