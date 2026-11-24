@@ -17,3 +17,12 @@ describe("whatsapp", () => {
 describe("cep", () => {
   it("mantém só 8 dígitos", () => { expect(onlyDigitsCep("78550-000")).toBe("78550000"); });
 });
+import { avanteBalance } from "./finance";
+describe("saldo da Avante", () => {
+  it("R$ 800 recebidos e R$ 720 de repasse pago deixam R$ 80 em caixa", () => {
+    expect(avanteBalance(800, 720, 0)).toEqual({ saldoCaixa: 80, saldoLivre: 80 });
+  });
+  it("repasse pendente reduz o saldo livre, não o caixa", () => {
+    expect(avanteBalance(800, 0, 720)).toEqual({ saldoCaixa: 800, saldoLivre: 80 });
+  });
+});

@@ -14,3 +14,9 @@ export function whatsappLink(numero: string | null | undefined, texto?: string) 
 }
 
 export const onlyDigitsCep = (cep: string) => cep.replace(/\D/g, "").slice(0, 8);
+
+/** Saldo da Avante: tudo que foi recebido menos os repasses já pagos aos fornecedores. */
+export function avanteBalance(recebido: number, repassesPagos: number, repassesPendentes: number) {
+  const r = (n: number) => Math.round(n * 100) / 100;
+  return { saldoCaixa: r(recebido - repassesPagos), saldoLivre: r(recebido - repassesPagos - repassesPendentes) };
+}
